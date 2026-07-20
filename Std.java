@@ -88,7 +88,62 @@ public void getinfo(int n){
 
     }
 
-}    
+}
+
+public void getmoreinfo(){
+    if(arrid == null) {
+        System.out.println("There is no Data the Base is empty");
+        return;
+    }
+
+    System.out.println("Enter the number of students to insert more:");
+    int r = x.nextInt();
+    x.nextLine();
+
+    int oldSize = arrid.length;
+    int newSize = oldSize + r;
+
+    
+    int[] newArrId = new int[newSize];
+    String[] newArrName = new String[newSize];
+    int[] newArrYear = new int[newSize];
+    String[] newArrDep = new String[newSize];
+
+    
+    for(int i = 0; i < oldSize; i++) {
+        newArrId[i] = arrid[i];
+        newArrName[i] = arrname[i];
+        newArrYear[i] = arryear[i];
+        newArrDep[i] = ardep[i];
+    }
+
+    
+    arrid = newArrId;
+    arrname = newArrName;
+    arryear = newArrYear;
+    ardep = newArrDep;
+
+    
+    for(int i = oldSize; i < newSize; i++) {
+
+        System.out.println("\nEnter id of student " + (i + 1) + ":");
+        arrid[i] = x.nextInt();
+        x.nextLine();
+
+        System.out.println("Enter Name of student " + (i + 1) + ":");
+        arrname[i] = x.nextLine();
+
+        System.out.println("Enter Year of student " + (i + 1) + ":");
+        arryear[i] = x.nextInt();
+        x.nextLine();
+
+        System.out.println("Enter Department of student " + (i + 1) + ":");
+        ardep[i] = x.nextLine();
+
+        System.out.println("Inserted successfully!");
+    }
+}
+
 
     public static void main(String[]args){
         Std o=new Std();
@@ -98,7 +153,8 @@ public void getinfo(int n){
            System.out.println("Enter 1 to insert ");
            System.out.println("Enter 2 to Display All");
            System.out.println("Enter 3 to search and Display");
-           System.out.println("Enter 4 to exit");
+           System.out.println("Enter 4 insert More value");
+           System.out.println("Enter 5 to exit");
            System.out.println();
 
            int info=x.nextInt();
@@ -127,6 +183,10 @@ public void getinfo(int n){
                 }   
                 break;
             case 4:
+                o.getmoreinfo();
+                break;    
+            case 5:
+                System.out.println("exited.....");
                 System.exit(0);
             default :
                System.out.println("Invalid choice");
